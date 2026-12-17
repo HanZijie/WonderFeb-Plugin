@@ -1,0 +1,20 @@
+{
+  "name": "wonderfeb-plugin",
+  "interface": {
+    "displayName": "WonderFeb Plugin"
+  },
+  "plugins": [
+    {
+      "name": "wonderfeb",
+      "source": {
+        "source": "local",
+        "path": "./plugins/wonderfeb"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

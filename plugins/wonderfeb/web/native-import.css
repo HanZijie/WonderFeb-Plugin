@@ -1,0 +1,50 @@
+.wfImportStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  height: clamp(175px, 33vh, 330px);
+  background: #f2f6f8;
+  color: var(--muted);
+  border-radius: 10px;
+  margin-block: 12px;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+.wfImportRow,
+.wfImportFacts,
+.wfImportFile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.wfImportFile {
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+.wfImportFacts {
+  font-size: 12px;
+  gap: 8px 15px;
+  font-variant-numeric: tabular-nums;
+}
+.wfImportFacts b {
+  color: #076e58;
+}
+.wfImportRow {
+  align-items: flex-end;
+  margin-block: 16px;
+}
+.wfImportRow label {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+  min-width: 120px;
+}
+.wfImportRow label:first-child {
+  flex: 2;
+}
+.wfImportRow input {
+  min-width: 0;
+  width: 100%;
+}

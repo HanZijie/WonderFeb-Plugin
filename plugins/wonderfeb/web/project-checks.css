@@ -1,0 +1,135 @@
+.wfProjectChecks {
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  background: #f6f8f9;
+  padding: 22px clamp(12px, 4%, 48px) 36px;
+}
+.wfProjectChecks header,
+.wfProjectChecks h3,
+.wfEvidenceFilters,
+.wfEvidenceHead,
+.wfVariant,
+.wfEvidenceTone {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.wfProjectChecks header {
+  justify-content: space-between;
+}
+.wfProjectChecks h2 {
+  font-size: 19px;
+  letter-spacing: -0.3px;
+}
+.wfProjectChecks p,
+.wfProjectChecks small,
+.wfProjectChecks header span,
+.wfVariant span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+.wfProjectChecks p {
+  margin-top: 6px;
+}
+.wfEvidenceFilters {
+  margin: 17px 0;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.wfProjectChecks section {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 14px 0;
+}
+.wfProjectChecks h3 {
+  margin: 0;
+  padding: 11px 15px;
+  font-size: 13px;
+  background: #fbfcfd;
+}
+.wfEvidence,
+.wfVariant {
+  border-top: 1px solid var(--border);
+}
+.wfEvidenceHead,
+.wfVariant {
+  padding: 9px 14px;
+  width: 100%;
+}
+.wfEvidenceHead:hover,
+.wfVariant:hover {
+  background: #f7faf9;
+}
+.wfEvidenceHead > button:first-child {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 78px minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.wfEvidenceHead small,
+.wfVariant span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.wfEvidenceTone {
+  font-weight: 550;
+  font-size: 12px;
+  gap: 5px;
+  color: var(--muted);
+}
+.wfEvidenceTone.ok {
+  color: var(--accent);
+}
+.wfEvidenceTone.warn {
+  color: #976411;
+}
+.wfEvidenceTone.bad {
+  color: #b0343d;
+}
+.wfEvidenceList {
+  padding: 6px 14px 14px 18px;
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.wfEvidenceList > div {
+  margin: 4px 0;
+}
+.wfEvidenceList b {
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+.wfEvidenceList button {
+  display: inline-flex;
+  margin: 4px 6px 4px 0;
+  color: var(--accent);
+}
+.wfVariant span {
+  margin-left: auto;
+}
+.wfProjectChecks .wfEvidence button.tiny {
+  width: auto;
+  height: auto;
+  min-height: 25px;
+  padding: 3px 7px;
+  gap: 4px;
+  max-width: 100%;
+  white-space: normal;
+}
+.wfProjectChecks .wfEvidenceList button.tiny {
+  background: var(--tint);
+  border-radius: 5px;
+}
+.wfProjectChecks .wfEvidenceList button.tiny:hover {
+  background: #d2ebdf;
+}

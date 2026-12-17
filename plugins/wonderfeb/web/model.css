@@ -1,0 +1,170 @@
+.bl-model {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  background: radial-gradient(ellipse at 48% 34%, #f8fafb 0%, #e7edf1 66%, #dce4eb);
+  container-type: inline-size;
+  user-select: none;
+}
+.bl-model .model-canvas {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+.bl-model .model-canvas > * {
+  display: block;
+  touch-action: none;
+  background: transparent !important;
+}
+.bl-model .model-canvas > *:active {
+  cursor: grabbing !important;
+}
+.bl-model .model-toolbar,
+.bl-model .model-export > button,
+.bl-model .model-downloads {
+  background: #ffffffee;
+  box-shadow:
+    0 2px 5px #2934440b,
+    0 6px 14px #2934440a;
+  border: 1px solid #d7dfe5;
+  border-radius: 9px;
+}
+.bl-model .model-toolbar {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+}
+.bl-model .model-options {
+  left: 14px;
+  top: 14px;
+}
+.bl-model .model-toolbar .btn,
+.bl-model .model-downloads .btn {
+  background: transparent;
+  border: 0;
+  font-size: 12px;
+  box-shadow: none;
+  padding: 0 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  height: 30px;
+}
+.bl-model .model-toolbar .btn.active {
+  color: #08634f;
+  background: #e1f1eb;
+}
+.bl-model .model-toolbar .btn:hover,
+.bl-model .model-downloads .btn:hover {
+  background: #eef2f5;
+}
+.bl-model .model-toolbar .btn.active:hover {
+  background: #d3e9e1;
+}
+.bl-model .model-export {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+}
+.bl-model .model-export > button {
+  height: 38px;
+}
+.bl-model .model-downloads {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  width: 234px;
+  padding: 5px;
+  background: white;
+}
+.bl-model .model-downloads .btn {
+  justify-content: flex-start;
+  width: 100%;
+}
+.bl-model .model-downloads p {
+  margin: 6px 8px;
+  line-height: 1.65;
+  font-size: 12px;
+  color: #67707d;
+}
+.bl-model .model-downloads p.model-warning {
+  color: #ae5120;
+}
+.bl-model .model-triad {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+}
+.bl-model .model-views {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.bl-model .model-toolbar i {
+  width: 1px;
+  height: 18px;
+  background: #dce0e5;
+  margin: 0 3px;
+}
+.bl-model .model-hints {
+  position: absolute;
+  right: 16px;
+  bottom: 17px;
+  color: #626f7c;
+  font-size: 11px;
+  pointer-events: none;
+}
+.bl-model .model-hover {
+  position: absolute;
+  padding: 6px 9px;
+  background: #15232be6;
+  color: white;
+  font-size: 12px;
+  border-radius: 6px;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 80%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@container (max-width:710px) {
+  .bl-model .model-hints {
+    display: none;
+  }
+}
+@container (max-width:538px) {
+  .bl-model .model-triad {
+    display: none;
+  }
+  .bl-model .model-options .btn svg {
+    display: none;
+  }
+  .bl-model .model-toolbar .btn {
+    padding: 0 5px;
+  }
+  .bl-model .model-options {
+    top: 8px;
+    left: 8px;
+  }
+  .bl-model .model-export {
+    top: 8px;
+    right: 8px;
+  }
+  .bl-model .model-export > button {
+    padding: 0 6px;
+  }
+}
+@container (max-width:345px) {
+  .bl-model .model-export {
+    top: 52px;
+  }
+}

@@ -1,0 +1,348 @@
+.cadNode,
+.cadNode > button,
+.cadGroup > button,
+.cadAdd,
+.cadBrand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.modelSwitch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(max-content, 1fr));
+  flex: none;
+  gap: 3px;
+  margin: 9px 10px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #eff2f4;
+}
+.modelSwitch button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 0 6px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 520;
+  color: #596877;
+  white-space: nowrap;
+}
+.modelSwitch button:hover:not([aria-pressed='true']) {
+  background: #f9fbfa;
+  color: #08765d;
+}
+.modelSwitch button[aria-pressed='true'] {
+  background: #fff;
+  color: #07684e;
+  box-shadow:
+    0 1px 3px #173b3521,
+    0 0 0 1px #183c340a;
+  font-weight: 630;
+}
+.modelSwitch small {
+  padding: 1px 4px;
+  border-radius: 4px;
+  color: #086951;
+  background: #dff3eb;
+  font-size: 10px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 1380px) {
+  .modelSwitch button:has(small) svg {
+    display: none;
+  }
+}
+.cadTree {
+  border-top: 1px solid var(--border);
+}
+.cadTreeTitle {
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 620;
+  border-bottom: 1px solid var(--border);
+}
+.cadGroup > button {
+  width: 100%;
+  padding: 7px 4px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.cadGroup > button small {
+  margin-left: auto;
+  color: #82919d;
+}
+.cadNode {
+  gap: 1px;
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 0 4px 0 11px;
+  height: 29px;
+}
+.cadNode > button:first-child {
+  flex: 1;
+  min-width: 0;
+  min-height: 28px;
+  text-align: left;
+}
+.cadNode span,
+.cadNode small {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.cadNode small {
+  color: #728491;
+  margin-left: auto;
+  max-width: 55%;
+}
+.cadNode.picked {
+  background: #deefe9;
+  color: #067055;
+}
+.cadNode:hover {
+  background: #eaf1f3;
+}
+.cadNode .nodeFlag {
+  color: #99a6b0;
+  padding: 5px;
+}
+.cadNode .nodeFlag.on {
+  color: #975710;
+}
+.cadAdd {
+  padding: 10px 4px;
+  color: #08765d;
+  font-size: 12px;
+}
+.cadActions {
+  padding: 8px 10px;
+  border-top: 1px solid var(--border);
+}
+.cadActions .btn {
+  flex: 1;
+  font-size: 12px;
+}
+.cadInspector .cadBlock,
+.cadInspector .studioLine,
+.cadInspector .grid2 {
+  margin-top: 10px;
+}
+.cadInspector .studioLine,
+.cadBlock {
+  font-size: 12px;
+}
+.cadInspector .grid2 {
+  gap: 10px 8px;
+}
+.cadInspector .inputWrap {
+  margin: 4px 0;
+}
+.cadInspector .btn {
+  font-size: 12px;
+}
+.cadInspector .paneTitle {
+  min-height: 44px;
+  overflow-wrap: anywhere;
+  height: auto;
+  padding-block: 10px;
+}
+.cadInspector input[type='range'] {
+  accent-color: var(--accent);
+}
+.cadInspector .cadFeature {
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.cadFeature summary {
+  cursor: pointer;
+  font-size: 12px;
+}
+.cadFeature small {
+  float: right;
+  color: var(--muted);
+}
+.cadFeature .btn {
+  padding: 0 3px;
+  height: 24px;
+}
+.cadContour {
+  display: block;
+  border-radius: 7px;
+  width: 100%;
+  height: 115px;
+  background: radial-gradient(#cddcd7 1px, #f6faf9 1px) 0 0/10px 10px;
+}
+.cadContour > * {
+  fill: #dcf2e9cc;
+  stroke: #08765d;
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.4px;
+}
+.cadContour > circle,
+.cadContour > rect:not(.sketchRect) {
+  fill: white;
+}
+.cadTemplates {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-height: 62dvh;
+  overflow: auto;
+}
+.cadTemplate {
+  padding: 9px;
+  border: 1px solid #dce4e8;
+  border-radius: 9px;
+  text-align: left;
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+}
+.cadTemplate .cadContour {
+  height: 72px;
+}
+.cadTemplate span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.cadTemplate:hover {
+  border-color: var(--accent);
+}
+.cadJson {
+  white-space: pre;
+  resize: vertical;
+  margin: 12px 0;
+  width: 100%;
+  height: 38vh;
+  background: #192530;
+  color: #caebe4;
+  border: 0;
+  border-radius: 9px;
+  font: 12px/1.65 var(--mono);
+  padding: 16px;
+  tab-size: 2;
+}
+.cadForm {
+  display: grid;
+  gap: 12px;
+}
+.cadParams {
+  max-height: 38vh;
+  overflow: auto;
+}
+.cadParams button {
+  width: 100%;
+  text-align: left;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border);
+  padding: 10px;
+}
+.cadCanvas {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #e3eaf1;
+}
+.cadViewport {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+.cadViewport .wf-solid {
+  border-radius: 0;
+}
+.cadBlank {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 13px;
+  color: #61788b;
+}
+.cadBusy {
+  position: absolute;
+
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  background: #ffffffef;
+  box-shadow: 0 3px 10px #173c5621;
+  border-radius: 20px;
+  padding: 7px 13px;
+}
+.cadError {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+
+  padding: 10px 14px;
+  background: #fff1eb;
+  color: #993c25;
+  line-height: 1.6;
+  border-radius: 6px;
+  font-size: 12px;
+  max-height: 30%;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.cadReport {
+  position: absolute;
+  left: 10px;
+  width: min(435px, 94%);
+  max-height: 72%;
+  overflow: auto;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 28px #15304226;
+  background: white;
+  padding: 14px;
+  border-radius: 11px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.cadReport > button {
+  display: block;
+  text-align: left;
+  line-height: 1.6;
+  margin: 4px 0;
+}
+.cadMetrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: #f2f6f7;
+  padding: 12px;
+  margin: 9px 0;
+  border-radius: 8px;
+}
+@container (max-width:600px) {
+  .cadTemplates {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.cadMotion button {
+  display: block;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  width: 100%;
+  padding: 7px 4px;
+  font-size: 12px;
+}
+.cadInspector .fieldBox input {
+  margin-right: 4px;
+}
+.cadInspector .fieldBox small {
+  font-size: 10px;
+}
+.resetVisibility {
+  font-size: 11px;
+  color: var(--accent);
+  padding: 4px 6px;
+  background: var(--tint);
+  border-radius: 5px;
+}

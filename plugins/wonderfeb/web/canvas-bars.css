@@ -1,0 +1,337 @@
+:root {
+  --wf-tool-size: 42px;
+  --wf-result-size: 40px;
+  --wf-view-gap: 12px;
+  --wf-bar-pad: 10px;
+  --wf-toolbar-ink: #384b5e;
+  --wf-view-surface: radial-gradient(ellipse at 42% 30%, #fcfdfe 0%, #eef3f6 60%, #e4ecef 100%);
+  --wf-tool-shadow: 0 2px 4px #1e40500a, 0 4px 12px #173c560a;
+}
+.wfToolRow,
+.wfResultRow {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-inline-size: 0;
+  padding-block: 4px;
+  padding-inline: var(--wf-bar-pad);
+  color: var(--wf-toolbar-ink);
+  background: white;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.wfToolRow,
+.cadResult.wfResultRow {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--wf-bar-pad);
+}
+.wfToolRow {
+  height: auto;
+  min-block-size: var(--wf-tool-size);
+  border-block-end: 1px solid var(--border);
+}
+.wfToolGroup {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+}
+.wfBarRule {
+  flex: none;
+  border-inline-start: 1px solid #dbe2e6;
+  block-size: 16px;
+}
+.wfToolGroup.atEnd,
+.wfResultMeta {
+  margin-inline-start: auto;
+}
+.cadBrand {
+  padding-inline: 4px 7px;
+  font-weight: 630;
+  color: var(--accent);
+}
+.wfToolRow .wfToolGroup button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-inline-size: 30px;
+  min-block-size: 30px;
+  height: auto;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--wf-toolbar-ink);
+  font-size: 12px;
+  font-weight: 500;
+  scroll-snap-align: start;
+}
+.wfToolRow button[aria-disabled='true'] {
+  color: #81909d;
+  cursor: default;
+}
+.wfToolRow .wfToolGroup button[aria-pressed='true'] {
+  color: #006a50;
+  background: var(--tint);
+  box-shadow: inset 0 -2px #16866b;
+  font-weight: 610;
+}
+.wfToolHint {
+  inset: auto;
+  position-area: block-end;
+  position-try-fallbacks: flip-block;
+  margin-block: 6px;
+  border: 1px solid transparent;
+  background: #203342;
+  color: white;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  pointer-events: none;
+}
+.wfResultRow {
+  min-block-size: var(--wf-result-size);
+  border-block-start: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+  padding-inline: calc(var(--wf-bar-pad) + 3px);
+}
+.wfReportLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  font-weight: 580;
+  min-block-size: 28px;
+  font-size: 12px;
+  border-radius: 5px;
+}
+.wfReportLabel svg {
+  width: 15px;
+  height: 15px;
+}
+.wfResultMeta,
+.wfReportDetails {
+  min-inline-size: 0;
+  overflow: clip;
+  text-overflow: ellipsis;
+  color: #536678;
+}
+.wfResultMeta {
+  font-size: 11.5px;
+}
+.wfReportDetails {
+  font-size: 11.5px;
+  margin-inline-start: 3px;
+}
+.cadResult .btn {
+  height: auto;
+  min-block-size: 28px;
+  padding: 4px 8px;
+  font-size: 12px;
+  scroll-snap-align: end;
+}
+.cadResult .spacer {
+  flex: 1 0 0;
+}
+.cadResult button {
+  flex: none;
+}
+.wfToolRow button:focus-visible,
+.wfResultRow button:focus-visible,
+.studioComposer button:focus-visible,
+.studioComposer select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.wfSummary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+@media (hover: hover) {
+  .wfToolRow .wfToolGroup button:hover:not([aria-disabled='true'], [aria-pressed='true']),
+  .wfSummary:hover,
+  .cadResult .wfReportLabel:hover {
+    background: #eef5f3;
+    color: var(--accent);
+  }
+}
+@container wfPane (inline-size < 550px) {
+  .wfToolRow,
+  .wfResultRow {
+    --wf-bar-pad: 7px;
+    gap: 4px;
+  }
+  .wfToolRow .wfToolGroup button {
+    padding-inline: 6px;
+  }
+  .cadBrand {
+    display: none;
+  }
+  .cadResult .btn {
+    padding-inline: 6px;
+  }
+}
+@container wfPane (inline-size < 404px) {
+  .wfToolRow .wfToolGroup:first-of-type button span {
+    display: none;
+  }
+  .wfSummary .wfReportDetails {
+    display: none;
+  }
+  .cadResult .btn {
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+}
+@container wfPane (inline-size < 325px) {
+  .wfToolRow .wfToolGroup:not(.atEnd) button span {
+    display: none;
+  }
+}
+@media (pointer: coarse) {
+  :root {
+    --wf-tool-size: 54px;
+    --wf-result-size: 54px;
+  }
+  .wfToolRow .wfToolGroup button,
+  .wfResultRow button {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}
+@media (forced-colors: active) {
+  .wfToolRow .wfToolGroup button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    color: ButtonText;
+  }
+  .wfToolRow .wfToolGroup button[aria-disabled='true'] {
+    color: GrayText;
+  }
+  .wfBarRule {
+    border-color: ButtonText;
+  }
+}
+
+/* Both CAD surfaces use the same corners, palette sizing and narrow layout. */
+.wfScenePanel > .wfAssemblyScene,
+.cadCanvas > .cadViewport {
+  flex: 1 1 0;
+  min-block-size: 0;
+  background: var(--wf-view-surface);
+}
+.cadViewport .wf-solid {
+  background: var(--wf-view-surface);
+  border: none;
+}
+.wfAssemblyTools {
+  inset: auto;
+  inset-block-start: var(--wf-view-gap);
+  inset-inline: var(--wf-view-gap);
+  flex-wrap: nowrap;
+}
+.wfAssemblyTools > div:not(:empty),
+.cadViewport .wf-solid .wf-solid-bar {
+  flex-wrap: nowrap;
+  gap: 2px;
+  border: 1px solid #d6e0e6;
+  background: #fffffffa;
+  box-shadow: var(--wf-tool-shadow);
+  border-radius: 9px;
+  padding: 3px;
+}
+.wfAssemblyTools button,
+.cadViewport .wf-solid .wf-solid-bar button {
+  min-inline-size: 27px;
+  min-block-size: 27px;
+  height: auto;
+  font-size: 12px;
+  font-weight: 520;
+  padding: 4px 6px;
+  gap: 4px;
+  border-radius: 5px;
+  color: var(--wf-toolbar-ink);
+  flex: none;
+}
+.wfAssemblyTools > div:last-child {
+  margin-inline-start: auto;
+}
+.cadViewport .wf-solid .wf-solid-shell {
+  top: var(--wf-view-gap);
+  left: var(--wf-view-gap);
+}
+.cadViewport .wf-solid .wf-solid-angle {
+  top: var(--wf-view-gap);
+  bottom: auto;
+  right: var(--wf-view-gap);
+}
+.cadViewport .wf-solid .wf-solid-parts {
+  top: calc(var(--wf-view-gap) + 42px);
+  bottom: auto;
+  left: var(--wf-view-gap);
+  max-width: calc(100% - 2 * var(--wf-view-gap));
+  flex-wrap: wrap;
+}
+.cadViewport .wf-solid-tip,
+.wfAssemblyHint {
+  display: none;
+}
+.wfAssemblyLimit,
+.wfDragReadout,
+.cadViewport .cadBusy,
+.cadViewport .cadError,
+.wfSurface .wfLive {
+  bottom: min(42%, calc(var(--wf-input-height, 0px) + 30px));
+}
+.wfScenePanel .wfInPlace {
+  max-height: max(100px, calc(100% - 118px - var(--wf-input-height, 0px)));
+}
+.cadReport {
+  bottom: min(38%, calc(var(--wf-input-height, 0px) + 24px));
+  max-height: 56%;
+  z-index: 3;
+}
+@container wfPane (inline-size < 535px) {
+  .wfAssemblyTools > div:first-child button span,
+  .cadViewport .wf-solid .wf-solid-shell button span {
+    display: none;
+  }
+  .wfAssemblyTools,
+  .cadViewport .wf-solid {
+    --wf-view-gap: 10px;
+  }
+  .wfAssemblyTools button,
+  .cadViewport .wf-solid .wf-solid-bar button {
+    padding-inline: 5px;
+  }
+}
+@container wfPane (inline-size < 414px) {
+  .wfAssemblyTools button,
+  .cadViewport .wf-solid .wf-solid-bar button {
+    padding-inline: 3px;
+  }
+}
+@container wfPane (inline-size < 366px) {
+  .wfAssemblyTools {
+    flex-direction: column;
+    align-items: start;
+    gap: 7px;
+  }
+  .wfAssemblyTools > div:last-child {
+    margin-inline-start: 0;
+  }
+  .cadViewport .wf-solid .wf-solid-angle {
+    top: calc(var(--wf-view-gap) + 42px);
+    left: var(--wf-view-gap);
+    right: auto;
+  }
+  .cadViewport .wf-solid .wf-solid-parts {
+    top: calc(var(--wf-view-gap) + 84px);
+  }
+}

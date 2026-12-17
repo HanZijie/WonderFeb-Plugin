@@ -1,0 +1,556 @@
+.wfApp [hidden] {
+  display: none !important;
+}
+.wfApp .top {
+  height: 50px;
+  padding: 0 14px 0 16px;
+}
+.wfApp .top .identity {
+  width: auto;
+  flex: 1;
+  gap: 9px;
+}
+.wfApp .top .actions {
+  gap: 3px;
+}
+.wfApp .top .actions .btn.primary {
+  height: 30px;
+}
+.wfApp .wfDivider {
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+  margin: 0 4px;
+  flex: none;
+}
+.wfRail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+  width: 47px;
+  background: #f7f9fa;
+  border-right: 1px solid var(--border);
+  padding: 10px 0;
+  gap: 8px;
+  z-index: 12;
+}
+.wfRail button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 35px;
+  border-radius: 8px;
+  color: #586777;
+  position: relative;
+}
+.wfRail svg {
+  height: 18px;
+  width: 18px;
+}
+.wfRail button:hover {
+  background: #eef2f3;
+}
+.wfRail button.active {
+  background: #dcefe9;
+  color: #037457;
+}
+.wfRail button.active:before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  width: 3px;
+  height: 23px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+.wfRail em,
+.wfRail i {
+  font-style: normal;
+  position: absolute;
+  font-size: 10px;
+  top: 1px;
+  right: 0;
+  min-width: 7px;
+  min-height: 7px;
+  padding: 0 3px;
+  background: var(--accent);
+  color: white;
+  border-radius: 9px;
+}
+.wfApp .wfLibrary {
+  width: clamp(230px, 17.55vw, 290px);
+  min-height: 0;
+  border-right: 1px solid var(--border);
+  z-index: 9;
+}
+.wfPanelHeading {
+  height: 41px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding: 0 9px 0 15px;
+}
+.wfPanelHeading b {
+  font-weight: 610;
+  font-size: 13px;
+}
+.wfApp .wfInspector {
+  width: clamp(246px, 18.6vw, 310px);
+  min-height: 0;
+  overflow: auto;
+  min-width: 0;
+  border-left: 1px solid var(--border);
+  z-index: 6;
+  scrollbar-width: thin;
+}
+.wfInspector .inspector {
+  border: 0;
+  min-height: 0;
+  width: 100%;
+  flex: none;
+  position: static;
+  box-shadow: none;
+}
+.wfInspector .inspector .paneScroll {
+  flex: none;
+  overflow: visible;
+}
+.wfApp .wfTabStrip,
+.wfTabs,
+.wfTab,
+.wfTab button,
+.wfModes,
+.wfCommands,
+.wfCommands button {
+  display: flex;
+  align-items: center;
+}
+.wfTabStrip {
+  height: 41px;
+  flex: none;
+  position: relative;
+  background: #f4f6f8;
+  border-bottom: 1px solid var(--border);
+  padding-right: 5px;
+  z-index: 5;
+}
+.wfTabs {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  height: 100%;
+}
+.wfTab {
+  padding: 0 6px 0 12px;
+  height: 100%;
+  max-width: 220px;
+  flex: none;
+  gap: 5px;
+  border-right: 1px solid var(--border);
+  position: relative;
+  color: #596877;
+}
+.wfTab:hover,
+.wfTab.beside {
+  background: #fafcfc;
+}
+.wfTab.selected {
+  background: white;
+  color: #06674f;
+  box-shadow: inset 0 2px var(--accent);
+}
+.wfTab button[role='tab'] {
+  height: 100%;
+  font-size: 12.5px;
+  font-weight: 510;
+  gap: 7px;
+  min-width: 0;
+}
+.wfTab.selected button[role='tab'] {
+  font-weight: 620;
+}
+.wfTab span,
+.wfModes strong,
+.wfDocStatus {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.wfTab i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d08b23;
+  flex: none;
+}
+.wfTab .wfClose {
+  color: #8e9aa7;
+  justify-content: center;
+  flex: none;
+  width: 19px;
+  height: 20px;
+  border-radius: 4px;
+}
+.wfClose:hover {
+  background: #e5e9ec;
+}
+.wfAddTab {
+  margin: 0 6px;
+}
+.wfDeck {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  background: #f5f8f9;
+}
+.wfDocument,
+.wfSurface,
+.wfScenePanel {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+.wfDocument {
+  background: white;
+  container: wfPane / inline-size;
+}
+.wfSurface {
+  background: #f7f9fa;
+}
+.wfLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.wfLayer > * {
+  min-height: 0;
+  flex: 1;
+}
+.wfSplit {
+  gap: 3px;
+  background: #c6d0d7;
+}
+.wfSplit .wfCurrent .wfModes {
+  box-shadow: inset 0 -2px #15967a;
+}
+.wfModes {
+  padding: 0 10px;
+  gap: 4px;
+  background: white;
+  border-radius: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  height: 41px;
+  border-bottom: 1px solid var(--border);
+  flex: none;
+}
+.wfModes strong {
+  max-width: 112px;
+  flex: none;
+  padding: 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.wfModes button {
+  font-size: 12px;
+  padding: 0 10px;
+  white-space: nowrap;
+  height: 28px;
+  gap: 6px;
+  flex: none;
+  border-radius: 6px;
+}
+.wfModes button.chosen,
+.wfCommands button[aria-pressed='true'] {
+  color: #04795e;
+  background: #e0f2ec;
+  box-shadow: none;
+}
+.wfModes button svg,
+.wfCommands button svg {
+  width: 15px;
+  height: 15px;
+}
+.wfCommands {
+  flex: none;
+  min-width: 0;
+  height: 40px;
+  overflow: auto;
+  scrollbar-width: none;
+  gap: 4px;
+  padding: 0 11px;
+  border-bottom: 1px solid var(--border);
+  background: white;
+}
+.wfCommands button {
+  color: #354758;
+  font-size: 12px;
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  white-space: nowrap;
+  border-radius: 5px;
+  flex: none;
+}
+.wfCommands button:hover,
+.wfModes button:hover {
+  background: var(--hover);
+}
+.wfCommands .btn.primary {
+  color: white;
+  background: var(--accent);
+}
+.wfCommands select {
+  max-width: 260px;
+}
+.wfContent {
+  padding: 20px;
+  overflow: auto;
+  height: 100%;
+  background: white;
+}
+.wfContent pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 20px 0;
+  line-height: 1.7;
+}
+.wfContent p {
+  margin: 15px 0;
+}
+.wfData {
+  border-collapse: collapse;
+  width: 100%;
+  font: 12px var(--mono);
+}
+.wfData :is(td, th) {
+  padding: 7px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+}
+.wfData th {
+  position: sticky;
+  top: 0;
+  background: white;
+}
+.wfDismiss {
+  position: fixed;
+  inset: 0;
+}
+.wfChoose {
+  position: absolute;
+  background: white;
+  right: 5px;
+  top: 36px;
+  box-shadow: 0 6px 20px #26374920;
+  border: 1px solid var(--border);
+  padding: 6px;
+  border-radius: 9px;
+  max-width: 260px;
+  display: grid;
+}
+.wfChoose b,
+.wfChoose small,
+.wfChoose button {
+  padding: 8px;
+  text-align: left;
+}
+.wfChoose button:hover {
+  background: var(--hover);
+}
+.wfVersions {
+  padding: 12px;
+}
+.wfVersions h3 {
+  margin: 12px 0;
+  font-size: 13px;
+}
+.wfVersions > div {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 6px;
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+  font-size: 12px;
+}
+.wfVersions small {
+  grid-column: 2;
+  color: var(--muted);
+}
+.wfApp .wfDocStatus {
+  max-width: 200px;
+}
+.wfDrop {
+  outline: 2px dashed var(--accent);
+  outline-offset: -3px;
+}
+.wfLive {
+  position: absolute;
+  bottom: 12px;
+  right: 10px;
+  background: #075f4f;
+  color: white;
+  padding: 5px;
+  border-radius: 6px;
+}
+.wfApp .wfDocument .cadCanvas {
+  min-width: 0;
+}
+@container (max-width:660px) {
+  .wfModes {
+    padding-inline: 5px;
+    gap: 2px;
+  }
+  .wfModes button {
+    padding: 0 7px;
+  }
+  .wfModes button svg {
+    display: none;
+  }
+  .wfCommands {
+    padding-inline: 4px;
+  }
+  .wfCommands button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 919px) {
+  .wfApp .wfLibrary {
+    position: absolute;
+    left: 47px;
+    top: 0;
+    bottom: 0;
+    box-shadow: 5px 0 20px #26374920;
+  }
+  .wfApp .top {
+    flex-wrap: nowrap;
+    height: 48px;
+  }
+  .wfApp .top .actions {
+    gap: 0;
+  }
+  .wfApp .wfDocStatus {
+    max-width: 120px;
+  }
+}
+@media (max-width: 759px) {
+  .wfApp .wfInspector {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: min(310px, 85vw);
+    box-shadow: -5px 0 20px #26374920;
+  }
+  .wfSplit {
+    flex-direction: column;
+  }
+  .wfApp .top .actions .btn.primary,
+  .wfApp .wfDivider,
+  .wfApp .top .brand img + .slash {
+    display: none;
+  }
+  .wfApp .top {
+    padding: 0 4px;
+  }
+  .wfApp .top .actions .btn {
+    width: 28px;
+  }
+  .wfApp .top .brand {
+    font-size: 0;
+  }
+  .wfApp .top .identity {
+    gap: 2px;
+  }
+  .wfApp .top .slash {
+    display: none;
+  }
+  .wfRail {
+    width: 40px;
+  }
+  .wfApp .wfLibrary {
+    left: 40px;
+  }
+  .wfApp .wfDocStatus {
+    display: none;
+  }
+}
+.wfContextChip {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  background: #f0f4f6;
+  color: #526373;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  white-space: nowrap;
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wfContextChip small {
+  font-size: 10px;
+  color: var(--muted);
+}
+.wfApp .wfModes .nav-indicator {
+  margin-left: 2px;
+}
+.wfInPlace {
+  position: absolute;
+  top: 94px;
+  right: 12px;
+  z-index: 4;
+  background: white;
+  box-shadow: 0 6px 24px #162b381c;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px;
+  display: grid;
+  gap: 12px;
+  max-height: calc(100% - 130px);
+  overflow: auto;
+  width: min(260px, 90%);
+}
+.wfInPlace label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.wfInPlace small {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.wfInPlace .field {
+  min-width: 0;
+  width: 100%;
+  font-size: 12px;
+  color: var(--ink);
+}
+.wfInPlace .row:last-child {
+  justify-content: flex-end;
+}
+.wfScenePanel {
+  position: relative;
+}
+.wfCompare {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+.wfCompare select {
+  width: auto;
+  max-width: 80%;
+}

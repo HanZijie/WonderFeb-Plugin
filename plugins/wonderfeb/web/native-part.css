@@ -1,0 +1,174 @@
+.wfNativeCad {
+  min-block-size: 0;
+}
+.wfNativeCad .wfNativeBadge {
+  position: absolute;
+  inset: 14px auto auto 14px;
+  color: #895018;
+  background: #fff7df;
+  border: 1px solid #f1d7a2;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  pointer-events: none;
+}
+.wfNativeEdit {
+  flex: none;
+  max-block-size: 46%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: white;
+  padding: 11px 14px 0;
+  border-block-start: 1px solid var(--border);
+}
+.wfNativeEdit fieldset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  border: 0;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+}
+.wfNativeEdit legend {
+  padding: 0 0 9px;
+  font-weight: 620;
+}
+.wfNativeEdit p {
+  font-size: 12px;
+  color: #56677a;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.wfNativeEdit > p {
+  margin-block-start: 8px;
+  color: #925213;
+}
+.wfNativeEdit > p[role='alert'] {
+  color: #a03429;
+}
+.wfNativeFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(108px, 100%), 1fr));
+  gap: 10px;
+}
+.wfNativeEdit label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  min-inline-size: 0;
+  color: #495b6c;
+  font-size: 12px;
+}
+.wfNativeEdit select.field,
+.wfNativeNumber span {
+  border: 1px solid #cad6de;
+  border-radius: 6px;
+  min-block-size: 32px;
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  background: #fff;
+  padding-inline: 8px;
+}
+.wfNativeNumber span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wfNativeNumber input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.wfNativeNumber small {
+  color: #5d6c7a;
+}
+.wfNativeNumber span:focus-within,
+.wfNativeEdit select.field:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.wfNativeActions {
+  position: sticky;
+  inset-block-end: 0;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-block: 10px;
+}
+.wfNativeActions .btn {
+  font-size: 12px;
+}
+.wfNativeCad .wfResultMeta {
+  font-family: var(--mono);
+}
+.wfNativeHistory ol {
+  padding: 0;
+  list-style: none;
+}
+.wfNativeHistory li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-block-end: 1px solid var(--border);
+  padding-block: 14px;
+}
+.wfNativeHistory li > svg {
+  flex: none;
+  color: var(--accent);
+}
+.wfNativeHistory li > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wfNativeHistory small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.55;
+  margin-top: 4px;
+  color: #52667b;
+}
+@container wfPane (inline-size < 510px) {
+  .wfNativeCad .wfNativeBadge {
+    display: none;
+  }
+  .wfNativeHistory li {
+    flex-wrap: wrap;
+  }
+  .wfNativeHistory li > div {
+    flex-basis: 70%;
+  }
+  .wfNativeActions .btn {
+    padding-inline: 7px;
+  }
+}
+
+@container wfPane (inline-size < 366px) {
+  .wfNativeCad .cadViewport .wf-solid .wf-solid-angle {
+    top: 10px;
+    left: auto;
+    right: 10px;
+  }
+  .wfNativeCad .cadViewport .wf-solid .wf-solid-parts {
+    top: 52px;
+  }
+  .wfNativeEdit {
+    padding: 8px 9px 0;
+  }
+  .wfNativeActions {
+    gap: 4px;
+    padding-block: 7px;
+  }
+  .wfNativeEdit fieldset {
+    gap: 7px;
+  }
+}

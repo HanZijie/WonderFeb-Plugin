@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "wonderfeb": {
+      "command": "node",
+      "args": ["./dist/mcp.cjs"],
+      "cwd": ".",
+      "startup_timeout_sec": 20,
+      "tool_timeout_sec": 60
+    }
+  }
+}

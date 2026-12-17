@@ -1,0 +1,33 @@
+# Local dependencies and reproducible build output
+node_modules/
+dist/
+test-results/
+.playwright/
+.playwright-cache/
+coverage/
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+
+# Local configuration, credentials, project data and archives
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite*
+*.db
+*.db-*
+*.har
+*.zip
+*.tgz
+*.7z
+*.bak
+*.tar*
+private/
+backups/
+local-data/
+*.local.*

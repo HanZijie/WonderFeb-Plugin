@@ -1,0 +1,27 @@
+{
+  "name": "wonderfeb-plugin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node plugins/wonderfeb/src/server.mjs",
+    "cli": "node plugins/wonderfeb/dist/cli.cjs",
+    "doctor": "node scripts/doctor.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "clipper-lib": "6.4.2",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "lucide-react": "1.92.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "three-mesh-bvh": "^0.10.1",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "MIT"
+}

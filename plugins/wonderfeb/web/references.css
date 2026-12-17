@@ -1,0 +1,275 @@
+.wfRefLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+.wfRefLayer button {
+  position: absolute;
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b9d1c9;
+  box-shadow: 0 2px 7px #1c3f512b;
+  padding: 0;
+  background: #fff;
+  color: #067256;
+}
+.wfRefLayer button[hidden] {
+  display: none;
+}
+.wfRefStart:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.wfRefStart:focus {
+  inset: 12px auto auto 12px;
+  padding: 6px 12px !important;
+  border-radius: 7px;
+}
+.wfRefLayer .wfRefCheck {
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  cursor: copy;
+}
+.wfRefCheck::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #078767;
+  box-shadow:
+    0 0 0 1.5px white,
+    0 0 3px #27473f;
+  pointer-events: none;
+  position: absolute;
+  transform: translate(var(--pin-x), var(--pin-y));
+}
+.wfRefLayer .wfRefPin {
+  top: 0;
+  left: 0;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 2px solid white;
+  background: #0962ae;
+  color: white;
+  font:
+    600 11px/1 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  box-shadow:
+    0 1px 4px #0a304e66,
+    0 0 0 1px #004f9833;
+}
+.wfRefLayer .wfRefCheck:is(:hover, :focus-visible, [aria-pressed='true']) {
+  background: #067558;
+  color: white;
+  border-color: white;
+}
+.wfRefLayer .wfRefPin:hover {
+  background: #a23725;
+}
+.wfRefLayer .wfRefCheck:active,
+.wfRefTray button:active {
+  scale: 0.94;
+}
+.wfRefLayer button:focus-visible,
+.wfRefTray button:focus-visible {
+  outline: 2px solid #246dc1;
+  outline-offset: 2px;
+}
+.wfRefTray {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-inline: 4px;
+  padding: 1px;
+  background: #e0f2eb;
+  color: #06634e;
+  border-radius: 7px;
+  font-size: 12px;
+}
+.wfRefTray button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 26px;
+  min-height: 26px;
+  padding: 4px;
+  border-radius: 5px;
+  font: inherit;
+  white-space: nowrap;
+  color: inherit;
+}
+.wfRefTray > button:first-child {
+  padding-inline: 7px;
+  font-weight: 600;
+}
+.wfRefTray button:hover,
+.wfRefTray button[aria-expanded='true'] {
+  background: #c5e7da;
+  color: #064639;
+}
+.wfCanvasRefList {
+  position: absolute;
+  inset: calc(100% + 7px) -25px auto auto;
+  width: min(344px, 86vw);
+  max-height: min(460px, 65vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text, #162c3e);
+  box-shadow: 0 6px 24px #1e344622;
+  padding: 13px 14px;
+  line-height: 1.6;
+}
+.wfCanvasRefList p {
+  color: var(--muted);
+  margin-block: 5px;
+}
+.wfCanvasRefList textarea {
+  width: 100%;
+  height: 90px;
+}
+.wfRefRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  border-top: 1px solid var(--border);
+  margin-block-start: 8px;
+  padding-block-start: 8px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.wfRefRow b {
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #0962ae;
+  border-radius: 50%;
+  width: 21px;
+  height: 21px;
+}
+.wfRefRow small {
+  color: var(--muted);
+  font-size: 11px;
+}
+@media (hover: none) {
+  .wfRefStart:not(:focus) {
+    clip-path: none;
+    width: 28px;
+    height: 28px;
+    right: 10px;
+    top: 50%;
+    pointer-events: auto;
+    overflow: hidden;
+    white-space: nowrap;
+    text-indent: 40px;
+    border-radius: 50%;
+  }
+  .wfRefStart:not(:focus)::before {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    text-indent: 0;
+    line-height: 26px;
+  }
+}
+
+/* Keep the surface itself available to the raycaster and to two fingers.
+   The numbered badge is a separate, removable target beside the exact hit. */
+.wfDocument[data-view='cad'] .wfRefPin {
+  margin-left: -15px;
+  margin-top: -15px;
+}
+.wfDocument[data-view='cad'] .wfRefPin::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translate(15px, 15px);
+  background: #0962ae;
+  box-shadow:
+    0 0 0 1.5px white,
+    0 0 3px #094079;
+}
+.wfRefLayer .wfRefPin:active {
+  background: #802b22;
+}
+.wfRefTray .wfAttachPoints {
+  color: #085947;
+  background: #fff;
+  padding-inline: 7px;
+  border: 1px solid #beded4;
+  font-weight: 550;
+  font-size: 11.5px;
+}
+.wfRefTray .wfAttachPoints:focus-visible {
+  outline-offset: 1px;
+}
+.wfRefTray .wfAttachPoints:active {
+  background: #a6dec9;
+}
+@media (max-width: 940px) {
+  .wfRefTray .wfAttachPoints span {
+    display: none;
+  }
+}
+.wfProjecting {
+  padding-inline: 10px;
+  font-size: 12px;
+  color: var(--accent);
+}
+.wfRefLayer .wfRefPin[data-pending] {
+  color: #074896;
+  background: #f0f7ff;
+  border: 2px dashed #1165ae;
+}
+.wfRefLayer .wfRefPin[data-pending]:hover {
+  background: #ffece8;
+  color: #a23725;
+}
+.wfAppConnection {
+  color: var(--accent);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 550;
+  margin-inline-end: 8px;
+}
+@media (max-width: 990px) {
+  .wfAppConnection {
+    font-size: 11px;
+    max-inline-size: 66px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+}
+@media (max-width: 620px) {
+  .wfAppConnection {
+    display: none;
+  }
+}
+
+.wfNativeLink {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+.wfNativeLink:hover {
+  text-decoration-thickness: 2px;
+}
+.wfNativeLink:focus-visible {
+  outline: 2px solid #246dc1;
+  outline-offset: 3px;
+}

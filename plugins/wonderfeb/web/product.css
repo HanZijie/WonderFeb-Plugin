@@ -1,0 +1,575 @@
+.pdLine {
+  line-height: 1.45;
+  font-size: 12px;
+  border-radius: 6px;
+  min-height: 30px;
+  padding: 5px 10px;
+  width: 100%;
+  text-align: left;
+}
+.pdLine span {
+  flex: 1;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.pdLine:hover,
+.pdVersions label:hover,
+.pdLink:hover,
+.pdSummary:hover {
+  background-color: var(--hover);
+}
+.pdLine.active,
+.pdLine.active small,
+.pdSolo {
+  background: var(--tint);
+  color: var(--accent);
+}
+.pdLine.active {
+  font-weight: 600;
+}
+.pdBox {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.pdBox .pdLine + .pdLine {
+  margin-top: -8px;
+}
+.pdBox .pdLine {
+  background-color: #f4f7f8;
+}
+.pdBox .pdLine:hover,
+.pdBox .pdLine.active {
+  background-color: var(--tint);
+}
+.pdHeadline h3 {
+  flex: 1;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.pdFacts {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 12px;
+}
+.pdFacts > div {
+  display: flex;
+  gap: 8px;
+  line-height: 1.55;
+}
+.pdFacts dt {
+  white-space: nowrap;
+}
+.pdFacts dd {
+  margin-left: auto;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.pdText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.75;
+}
+.pdBox > b,
+.pdForm b {
+  font-weight: 600;
+  font-size: 12px;
+}
+.pdBox .btn {
+  font-size: 12px;
+  padding: 0 8px;
+}
+.pdBox > .pdGrid {
+  margin: 0;
+}
+.pdBlank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 32px;
+  color: var(--muted);
+  line-height: 1.6;
+  text-align: center;
+}
+.pdBlank > svg {
+  color: var(--accent);
+}
+.pdViewport > .pdBlank {
+  height: 100%;
+  color: var(--ink);
+  overflow: auto;
+}
+.pdShortcuts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.pdInput {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  font-size: 12px;
+}
+.pdInput > span {
+  display: flex;
+  justify-content: space-between;
+}
+.pdInput i {
+  font-style: normal;
+}
+.pdInput .field {
+  color: var(--ink);
+  font-size: 13px;
+}
+.pdInput textarea.field {
+  min-height: 185px;
+  resize: vertical;
+}
+.pdForm fieldset {
+  border: 0;
+  display: grid;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.pdGrid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 9px;
+}
+.pdForm fieldset > .pdGrid {
+  margin-top: 0;
+}
+.pdForm .pdGrid:has(> :nth-child(4)) {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 12px;
+}
+.pdForm .muted {
+  margin: 0;
+}
+.pdForm .btn.pdDanger {
+  background: #b54036;
+  color: white;
+}
+.pdChecks {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+  max-height: 22vh;
+  overflow: auto;
+  margin: 9px 0 4px;
+}
+.pdChecks label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  cursor: pointer;
+}
+.pdVersions {
+  max-height: 45dvh;
+  overflow: auto;
+}
+.pdVersions label {
+  padding: 10px 7px;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.6;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.pdTable {
+  background: white;
+  padding: 24px clamp(14px, 4cqw, 42px);
+  overflow-wrap: anywhere;
+}
+.pdTable h3 {
+  margin-top: 30px;
+}
+.pdHeading {
+  gap: 4px;
+}
+.pdTable .muted {
+  font-size: 13px;
+}
+.pdWire {
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+}
+.pdLink {
+  flex: 1;
+  text-align: left;
+  border-radius: 6px;
+  padding: 8px;
+}
+.pdLink small,
+.pdIssue small {
+  font: 11px var(--mono);
+  display: block;
+  margin-top: 6px;
+}
+.pdLine,
+.pdHeadline,
+.pdHeading,
+.pdWire,
+.pdVersions label,
+.wfBranch,
+.wfNode,
+.wfFold,
+.wfTreeMenu button,
+.wfNodeState,
+.wfCadFooter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.pdLine small,
+.pdLink small,
+.pdFacts dt,
+.pdInput {
+  color: var(--muted);
+}
+.pdLine small {
+  margin-left: auto;
+}
+.pdTable {
+  flex: 1;
+  min-height: 0;
+}
+.wfTreeSlot:not([hidden]) {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+.wfLibrary .wfTreeSearch {
+  margin: 10px 11px 4px;
+  width: auto;
+  flex: none;
+  height: 30px;
+  gap: 6px;
+  background: #f8f9fb;
+}
+.wfLibrary .wfTreeSearch:focus-within {
+  background: white;
+}
+.wfTree {
+  padding: 2px 8px 18px;
+  min-height: 0;
+  overflow-anchor: none;
+}
+.wfBranch {
+  padding-inline: calc(var(--depth) * 13px + 2px) 4px;
+  min-height: 30px;
+  gap: 1px;
+  border-radius: 6px;
+  position: relative;
+}
+.wfBranch:before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--depth) * 13px - 1px);
+  border-left: 1px solid #eef1f4;
+  pointer-events: none;
+}
+.wfBranch.wfSection:before {
+  display: none;
+}
+.wfBranch.wfSection {
+  margin-top: 8px;
+  min-height: 32px;
+}
+.wfBranch.wfSection + .wfSection {
+  margin-top: 2px;
+}
+.wfBranch:hover,
+.wfBranch:focus-within {
+  background: #f3f6f7;
+}
+.wfBranch.currentNode,
+.wfBranch.currentNode .wfNode,
+.wfBranch.currentNode .wfNode svg {
+  color: #046c57;
+  background: #def1e9;
+  font-weight: 600;
+}
+.wfNode {
+  height: 29px;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  gap: 7px;
+  font-size: 12px;
+  padding-inline: 2px 3px;
+  line-height: 1.35;
+}
+.wfNode[draggable='true'] {
+  cursor: grab;
+}
+.wfNode[draggable='true']:active {
+  cursor: grabbing;
+}
+.wfNode span,
+.wfBranch small {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.wfNode.wfCheckNode {
+  height: auto;
+  min-height: 29px;
+  padding-block: 4px;
+}
+.wfCheckNode span {
+  display: -webkit-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.wfNode svg {
+  color: #596b7b;
+  flex: none;
+}
+.wfSection .wfNode {
+  font-weight: 620;
+  font-size: 12.5px;
+}
+.wfSection .wfNode svg {
+  color: #263a4c;
+}
+.wfBranch small {
+  max-width: 32%;
+  font-size: 10.5px;
+  color: #74828e;
+  margin-right: 5px;
+}
+.wfFold {
+  width: 15px;
+  flex: none;
+  height: 23px;
+  justify-content: center;
+  color: #73818d;
+}
+.wfFold svg {
+  width: 13px;
+  height: 13px;
+}
+.wfBranch .tiny {
+  height: 21px;
+  width: 20px;
+  color: #6b7f8c;
+  flex: none;
+}
+.wfBranch .tiny:hover {
+  background: #788f9c22;
+}
+.wfBranch:not(:hover, :focus-within) .wfQuiet {
+  display: none;
+}
+.wfBranch:hover .wfQuiet ~ .wfQuiet {
+  width: 18px;
+}
+.wfBranch.fadedNode .wfNode {
+  opacity: 0.56;
+}
+.wfBranch.dropHere {
+  background: var(--tint);
+  outline: 1px dashed var(--accent);
+}
+.wfNodeState {
+  margin-inline: 4px;
+}
+.wfTreeMenu {
+  background: white;
+  border-radius: 10px;
+  position: fixed;
+  z-index: 120;
+  min-width: 184px;
+  padding: 5px;
+  border: 1px solid #dae2e7;
+  box-shadow:
+    0 6px 24px #1c334622,
+    0 2px 4px #1c34460b;
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+}
+.wfTreeMenu button {
+  width: 100%;
+  font-size: 12px;
+  border-radius: 5px;
+  min-height: 32px;
+  padding: 0 10px;
+  gap: 10px;
+}
+.wfTreeMenu button:hover:not(:disabled) {
+  background: #f0f6f4;
+}
+.wfTreeMenu button.red:hover:not(:disabled) {
+  color: #a5261d;
+  background: #fff3f2;
+}
+.wfCadFooter {
+  padding: 9px 10px;
+  gap: 4px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.wfCadFooter .btn {
+  height: 29px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+.wfDocProps .pdBox {
+  padding: 14px;
+}
+.wfDocProps .pdHeadline {
+  gap: 4px;
+}
+.wfDocProps .pdHeadline h3 {
+  font-size: 14px;
+  margin-inline: 4px;
+}
+.wfDocProps .pdHeadline .tiny {
+  width: 21px;
+  height: 23px;
+}
+.wfDocProps .pdLine {
+  font-size: 12px;
+}
+.wfDocProps .btn {
+  font-size: 12px;
+}
+.wfDocProps.compact {
+  flex: none;
+}
+.wfDocProps.compact .pdBox {
+  gap: 8px;
+  padding-block: 10px;
+}
+.wfDocProps.compact .btn {
+  height: 28px;
+}
+.wfRefs {
+  font-size: 12px;
+  min-width: 0;
+}
+.wfRefs .row {
+  margin-bottom: 6px;
+}
+.wfRefs p {
+  font-size: 12px;
+  color: #677685;
+  line-height: 1.65;
+  margin-block: 3px 8px;
+}
+.wfReferences .pdLine,
+.wfRefs .pdLine,
+.pdBox .wfRefs .pdLine + .pdLine {
+  margin: 3px 0 0;
+  background: transparent;
+  padding: 4px 5px;
+  min-height: 24px;
+}
+.wfRefs .pdLine:hover {
+  background: #f0f6f4;
+}
+.wfRefList {
+  max-height: 140px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.compact .wfRefList {
+  max-height: 80px;
+}
+.wfChoices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 100%;
+}
+.wfChoices .btn {
+  height: 58px;
+  justify-content: flex-start;
+  gap: 10px;
+  text-align: left;
+  padding-inline: 14px;
+  font-weight: 540;
+}
+.wfChoices .btn:hover:not(:disabled) {
+  background: #f2f9f6;
+  border-color: #9fcbbd;
+  color: var(--accent);
+}
+.wfChoices .btn svg {
+  width: 19px;
+  height: 19px;
+  color: var(--accent);
+}
+.wfChoices .btn:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+  justify-content: center;
+}
+.wfStart {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 14px;
+  text-align: center;
+  padding: 35px 14px;
+  overflow: auto;
+  min-height: 0;
+  background:
+    radial-gradient(#dce5e7 0.65px, transparent 0.9px) center / 17px 17px,
+    #f6f9fa;
+}
+.wfStart > svg {
+  color: var(--accent);
+}
+.wfStart h2 {
+  font-size: 21px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.wfStart p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.wfStart .wfChoices {
+  width: min(384px, 100%);
+  margin-top: 8px;
+}
+.wfStart .btn {
+  height: 51px;
+}
+@container (width<430px) {
+  .pdWire {
+    flex-wrap: wrap;
+  }
+  .pdLink {
+    flex-basis: 39%;
+  }
+}
+@media (max-width: 500px) {
+  .wfChoices .btn {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}

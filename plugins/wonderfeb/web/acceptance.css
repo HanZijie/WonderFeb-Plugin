@@ -1,0 +1,75 @@
+.wf-accept {
+  margin: 15px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+  font-size: 12px;
+  container-type: inline-size;
+}
+.engConfig .wf-accept {
+  margin-bottom: 0;
+  background: #f8fafb;
+}
+.wf-accept-head,
+.wf-range,
+.wf-range-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wf-accept-head > svg {
+  color: var(--accent);
+  align-self: flex-start;
+  flex-shrink: 0;
+}
+.wf-accept-head > div {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.wf-accept-head b {
+  font-size: 13px;
+  font-weight: 610;
+}
+.wf-accept-range {
+  margin-left: 10px;
+  color: #48646b;
+  font-variant-numeric: tabular-nums;
+}
+.wf-accept p {
+  margin: 5px 0 0;
+  line-height: 1.55;
+}
+.wf-accept p:not(.red, .amber) {
+  color: var(--muted);
+}
+.wf-range {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.wf-range .inputWrap {
+  flex: 1 1 90px;
+  max-width: 170px;
+}
+.wf-range p {
+  flex-basis: 100%;
+  margin: 0;
+}
+.wf-range-actions {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+@container (max-width: 420px) {
+  .wf-accept-head {
+    flex-wrap: wrap;
+  }
+  .wf-accept-head > div {
+    flex-basis: calc(100% - 28px);
+  }
+  .wf-accept-head > button {
+    margin-left: 27px;
+  }
+}

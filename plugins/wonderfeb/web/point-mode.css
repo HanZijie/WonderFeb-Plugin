@@ -1,0 +1,112 @@
+.wfDocument .wfPointToggle {
+  position: absolute;
+  inset: auto 14px 14px auto;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 6px 10px;
+  z-index: 3;
+  background: #fffffff5;
+  color: #32465b;
+  border: 1px solid #d2dfe5;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 2px 7px #153e5614;
+  cursor: pointer;
+}
+.wfDocument .wfPointToggle svg {
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+}
+.wfDocument .wfPointToggle:hover:not(:disabled) {
+  background: #ecf7f3;
+  color: #056c53;
+  border-color: #95c8b6;
+  box-shadow: 0 3px 10px #153e5626;
+}
+.wfDocument .wfPointToggle[aria-pressed='true'] {
+  background: #07765e;
+  color: #fff;
+  border-color: #07644f;
+}
+.wfDocument .wfPointToggle[aria-pressed='true']:hover:not(:disabled) {
+  background: #045d4a;
+  color: #fff;
+}
+.wfDocument .wfPointToggle:focus-visible {
+  outline: 2px solid #2375be;
+  outline-offset: 3px;
+}
+.wfDocument .wfPointToggle:active {
+  scale: 0.96;
+}
+.wfDocument .bl-editor .wfPointToggle {
+  bottom: 59px;
+}
+.wfDocument .bl-model .wfPointToggle {
+  bottom: 20px;
+}
+.wfDocument .bl-model .model-hints {
+  display: none;
+}
+.wfDocument .wave,
+.wfDocument .engPlot,
+.wfDocument .wfPickSurface {
+  position: relative;
+}
+.wfDocument .wave .wfPointToggle {
+  bottom: 18px;
+  right: 25px;
+}
+.wfDocument .engPlot .wfPointToggle {
+  bottom: 60px;
+  right: 22px;
+}
+.wfDocument .wfPickSurface .engBoard {
+  pointer-events: auto;
+}
+@container wfPane (inline-size < 570px) {
+  .wfDocument .bl-model .wfPointToggle {
+    bottom: 67px;
+  }
+  .wfDocument .wfPointToggle {
+    right: 10px;
+    bottom: 10px;
+  }
+}
+@container wfPane (inline-size < 366px) {
+  .wfDocument .wfPointToggle span {
+    display: none;
+  }
+  .wfDocument .wfPointToggle {
+    padding-inline: 6px;
+  }
+}
+.solidSlot .wf-solid-tip {
+  display: none;
+}
+@container (max-width:470px) {
+  .solidSlot .wf-solid .wfPointToggle {
+    bottom: 54px;
+    padding-inline: 6px;
+  }
+  .solidSlot .wfPointToggle span {
+    display: none;
+  }
+  .solidSlot .wf-solid .wf-solid-parts {
+    max-width: calc(100% - 64px);
+  }
+}
+.wfDocument:has(.wfRefLayer) .wfPointToggle {
+  z-index: 5;
+}
+.wfDocument .wfRefLayer {
+  z-index: 2;
+}

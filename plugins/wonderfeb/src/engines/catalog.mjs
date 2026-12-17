@@ -1,0 +1,106 @@
+export const catalog = [
+  {
+    id: 'kicad-drc',
+    name: 'KiCad DRC',
+    group: '验证',
+    title: 'PCB 规则检查',
+    description: '用 KiCad 核查铜层间距、板边、短路和未布线。',
+  },
+  {
+    id: 'kicad-erc',
+    name: 'KiCad ERC',
+    group: '验证',
+    title: '电气规则检查',
+    description: '在原理图里设置引脚电气类型后，检查驱动和电源连接。',
+  },
+  {
+    id: 'ngspice',
+    name: 'ngspice',
+    group: '仿真',
+    title: '电路仿真',
+    description: '对逻辑网络求工作点、阶跃或周期响应、交流增益和直流传输曲线。',
+  },
+  {
+    id: 'freerouting',
+    name: 'Freerouting',
+    group: '电子设计',
+    title: '多层自动布线',
+    description: '固定当前元件位置，计算走线与过孔。预览后可将方案保存为新版本。',
+  },
+  {
+    id: 'kicad-tools',
+    name: 'kicad-tools',
+    group: '电子设计',
+    title: '网络与走线分析',
+    description: '从板文件读取连接关系与走线长度，核对网络。',
+  },
+  {
+    id: 'tscircuit',
+    name: 'tscircuit',
+    group: '电子设计',
+    title: '电路编译',
+    description: '将元件和网络编译为 Circuit JSON，核对引脚连接，预览生成的电路。',
+  },
+  {
+    id: 'solidcraft',
+    name: 'SolidCraft',
+    group: '机械设计',
+    title: '参数化装配',
+    description: '重建零件与装配关系，测量实体间隙并用独立工具复核。',
+  },
+  {
+    id: 'cadquery',
+    name: 'CadQuery',
+    group: '机械设计',
+    title: '参数化实体',
+    description: '按当前板框和内腔构建外壳，检查实体相交，预览开孔。',
+  },
+  {
+    id: 'freecad',
+    name: 'FreeCAD',
+    group: '机械设计',
+    title: '实体复核',
+    description: '在 FreeCAD 中重建几何，复核实体尺寸和装配干涉。',
+  },
+  {
+    id: 'stepup',
+    name: 'KiCad StepUp',
+    group: '机械设计',
+    title: '机电协同',
+    description: '借助 StepUp 核对 KiCad 板几何与机械装配的对应关系。',
+  },
+]
+export const engineIds = catalog.map((e) => e.id)
+export const pinTypes = [
+  'passive',
+  'input',
+  'output',
+  'bidirectional',
+  'tri_state',
+  'open_collector',
+  'open_emitter',
+  'power_in',
+  'power_out',
+  'unspecified',
+  'free',
+]
+export const sides = ['left', 'right', 'front', 'back', 'lid']
+export const modelTypes = [
+  'auto',
+  'off',
+  'R',
+  'C',
+  'L',
+  'D',
+  'LED',
+  'NPN',
+  'PNP',
+  'NMOS',
+  'PMOS',
+  'VDC',
+  'IDC',
+  'closed',
+  'open',
+]
+// A review reads one immutable revision. Routing deliberately stays opt-in.
+export const reviewIds = engineIds.filter((id) => !['solidcraft', 'freerouting'].includes(id))

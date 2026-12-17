@@ -1,0 +1,316 @@
+.dialog.wide:has(.wfStack) {
+  width: min(840px, 96vw);
+  padding: 18px 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 94dvh;
+}
+.wfStack {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  color: #20303d;
+  font-size: 13px;
+}
+.wfStack nav,
+.wfStackFoot,
+.wfLayerQuick,
+.wfStackHeading,
+.wfChecks,
+.wfStackRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.wfStack nav {
+  border-bottom: 1px solid #dce6e6;
+  padding-bottom: 10px;
+  gap: 3px;
+}
+.wfStack nav button,
+.wfLayerQuick button {
+  padding: 7px 10px;
+  font-weight: 550;
+  color: #486171;
+  border-radius: 6px;
+}
+.wfStack nav button[aria-pressed='true'],
+.wfStack nav button:hover,
+.wfLayerQuick button:hover {
+  background: #def3ec;
+  color: #00694f;
+}
+.wfStackBody {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  height: min(55dvh, 570px);
+  padding: 12px 6px 12px 0;
+}
+.wfStack p {
+  color: #596d79;
+  line-height: 1.6;
+  margin: 9px 0 12px;
+}
+.wfStackFoot {
+  border-top: 1px solid #dce6e6;
+  padding-top: 14px;
+}
+.wfStackFoot strong {
+  margin-right: auto;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.wfStack [role='alert'] {
+  color: #a02a16;
+  background: #fff3ee;
+  border-radius: 6px;
+  margin: 6px 0;
+  padding: 8px;
+  overflow: auto;
+  max-height: 92px;
+}
+.wfStackTable {
+  overflow: auto;
+  min-width: 0;
+}
+.wfStack table {
+  min-width: 616px;
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.wfStack th,
+.wfStack td {
+  padding: 6px;
+  border-bottom: 1px solid #e0e8eb;
+}
+.wfStack th {
+  font-weight: 560;
+  white-space: nowrap;
+}
+.wfStack thead,
+.wfPly {
+  background: #f3f7f8;
+  color: #455d6b;
+}
+.wfStack th i {
+  display: inline-block;
+  vertical-align: middle;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 3px;
+}
+.wfStack :is(input:not([type='checkbox']), select, textarea),
+.wfStackRow select {
+  border: 1px solid #d1dce1;
+  padding: 5px 7px;
+  border-radius: 5px;
+  background: #fff;
+  color: #1a3543;
+  width: 100%;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  min-height: 30px;
+}
+.wfStack td input {
+  min-width: 74px;
+}
+.wfStack td:nth-child(3) {
+  min-width: 110px;
+}
+.wfSectionBar {
+  display: flex;
+  border-radius: 4px;
+  height: 22px;
+  overflow: hidden;
+  background: #d0e0e0;
+}
+.wfSectionBar i {
+  min-width: 2px;
+}
+.wfStackRow {
+  align-items: end;
+  margin: 8px 0 14px;
+}
+.wfStackRow label {
+  max-width: 155px;
+  flex: 1 1 100px;
+  min-width: 76px;
+  display: grid;
+  gap: 5px;
+}
+.wfStackRow label:has([type='checkbox']) {
+  display: flex;
+  align-items: center;
+}
+.wfChecks label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+}
+.wfChecks {
+  margin-bottom: 10px;
+}
+.wfChecks input,
+.wfStackRow input {
+  accent-color: #08775d;
+}
+.wfStackHeading {
+  justify-content: space-between;
+}
+.wfStackHeading select {
+  max-width: 185px;
+  width: auto;
+}
+.wfRule {
+  border-top: 1px solid #dce6e6;
+  padding: 12px 0;
+}
+.wfStack textarea {
+  margin-top: 6px;
+  height: 32dvh;
+  font-family: ui-monospace, monospace;
+  line-height: 1.55;
+  resize: vertical;
+}
+.wfStack details summary {
+  cursor: pointer;
+  color: #086a57;
+}
+.wfStack .btn,
+.wfStackRow .btn {
+  min-height: 30px;
+}
+.wfStack :focus-visible,
+.wfLayerQuick button:focus-visible {
+  outline: 2px solid #008365;
+  outline-offset: 1px;
+}
+.wfLayerQuick {
+  justify-content: space-between;
+  font-size: 12px;
+  gap: 0;
+}
+.bl-layers .wfStackOpen {
+  flex: none;
+}
+.bl-layers label {
+  flex: none;
+}
+.bl-routing {
+  max-width: calc(100% - 16px);
+  width: max-content;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+}
+.bl-routing select {
+  max-width: 96px;
+}
+.bl-bar:has(.bl-layers) {
+  z-index: 5;
+}
+.wfMetal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #526373;
+  white-space: nowrap;
+}
+.wfMetal input {
+  max-width: 120px;
+}
+.dialog.wide:has(.wfStackScene) {
+  width: min(980px, 96vw);
+}
+.wfStackScene {
+  background: radial-gradient(ellipse at 50% 40%, #254551, #132731);
+  height: min(65dvh, 654px);
+  min-height: 210px;
+  overflow: hidden;
+  border-radius: 10px;
+  position: relative;
+}
+.wfStackScene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.wfStackScene .wfLayerLegend {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  display: grid;
+  gap: 2px;
+}
+.wfLayerLegend button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  border-radius: 4px;
+  padding: 5px 8px;
+  background: #0e202ab0;
+  color: #e1f4f4;
+  font-size: 12px;
+}
+.wfLayerLegend b {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.wfLayerLegend button[aria-pressed='true'] {
+  background: white;
+  color: #12282a;
+}
+.wfStackTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.wfStackTools label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wfStackTools input {
+  accent-color: #06745c;
+}
+.wfStackTools select {
+  background: #f3f7f7;
+  border: 1px solid #d1dce1;
+  border-radius: 6px;
+  max-width: 220px;
+  padding: 5px;
+}
+
+.bl-layers .wfLayerActive select {
+  margin-left: auto;
+  border-radius: 5px;
+  padding: 4px;
+  border: 1px solid #d3dfe1;
+  background: #f4f7f7;
+  color: #25423f;
+}
+.bl-layers label span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.bl-layers label b,
+.bl-layers label input {
+  flex: none;
+}
